@@ -32,6 +32,14 @@ TODO.md
 WORKFLOW.md
 docs/
 
+# Database & large raw/catalog dumps (kept out of Git to prevent 100MB bloat)
+data/asos.db
+data/asos.db-*
+data/raw/
+data/samples/**/products.*
+data/samples/all_products.*
+data/samples/summary/global_products.*
+
 # OS generated
 .DS_Store
 Thumbs.db

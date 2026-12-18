@@ -112,19 +112,14 @@ jobs:
           echo "Running: uv run python -m src.main $ARGS"
           uv run python -m src.main $ARGS
 
-      - name: Commit and push updated data
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore(data): automated ASOS catalog update [skip ci]"
-          file_pattern: "data/asos.db data/samples/**"
-          commit_user_name: "github-actions[bot]"
-          commit_user_email: "github-actions[bot]@users.noreply.github.com"
-          commit_author: "github-actions[bot] <github-actions[bot]@users.noreply.github.com>"
-
-      - name: Upload Database Artifact
+      - name: Upload Lightweight Deals & Database Backup (1-day retention)
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: asos-database-backup
-          path: data/asos.db
-          retention-days: 30
+          path: |
+            data/asos.db
+            data/samples/deals.csv
+            data/samples/deals.json
+          retention-days: 1
+          overwrite: true
